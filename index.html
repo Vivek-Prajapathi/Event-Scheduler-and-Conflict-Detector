@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Event Scheduler & Conflict Resolver</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Event Scheduler & Conflict Resolver</h1>
+  </header>
+
+  <main class="container">
+    <section class="controls">
+      <div class="control-row">
+        <label>Work start:
+          <input type="time" id="work-start" value="08:00">
+        </label>
+        <label>Work end:
+          <input type="time" id="work-end" value="18:00">
+        </label>
+        <button id="apply-hours">Apply Hours</button>
+      </div>
+
+      <div class="control-row">
+        <form id="add-event-form">
+          <input type="text" id="ev-title" placeholder="Title" required>
+          <input type="time" id="ev-start" required>
+          <input type="time" id="ev-end" required>
+          <button type="submit">Add Event</button>
+        </form>
+        <div class="info">
+          <p>Tip: Drag event blocks horizontally to move them. Click an event to select it for suggestions/editing.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="timeline-area">
+      <div class="legend">
+        <div><span class="box ok"></span> No conflict</div>
+        <div><span class="box conflict"></span> Conflict</div>
+      </div>
+
+      <div id="timeline" class="timeline"></div>
+    </section>
+
+    <aside class="sidebar">
+      <h2>Selected Event</h2>
+      <div id="selected-info" class="selected-info">
+        <p>No event selected. Click an event block.</p>
+      </div>
+      <div id="suggestions" class="suggestions" style="display:none">
+        <button id="suggest-alternative">Suggest alternative slot</button>
+        <button id="apply-suggestion" disabled>Apply suggested slot</button>
+        <div id="suggestion-result" class="suggestion-result"></div>
+      </div>
+
+      <hr>
+      <h3>All Events (sorted)</h3>
+      <ul id="event-list" class="event-list"></ul>
+    </aside>
+  </main>
+
+  <footer>
+    <small>Saved locally in memory while the page is open. Works offline — open <code>index.html</code>.</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
